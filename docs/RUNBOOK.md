@@ -34,7 +34,7 @@ git init -b main
 git add .
 git commit -m "chore: bootstrap calculator agent flow poc"
 
-gh repo create YOUR_ACCOUNT/calculator-agent-flow-poc \
+gh repo create datalover.37/calculator-agent-flow-poc \
   --private \
   --source=. \
   --remote=origin \
