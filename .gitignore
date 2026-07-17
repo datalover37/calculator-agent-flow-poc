@@ -1,0 +1,14 @@
+# Agent-generated runtime artifacts
+.opencode/runtime/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Local logs
+*.log
+
+# macOS
+.DS_Store

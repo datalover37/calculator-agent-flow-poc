@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-scope:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch base
+        run: git fetch origin "${GITHUB_BASE_REF}"
+
+      - name: Determine task
+        id: task
+        shell: bash
+        run: |
+          task="${GITHUB_HEAD_REF#agent/}"
+          case "$task" in
+            T01-sum|T02-subtract) ;;
+            *) echo "Unsupported agent branch: ${GITHUB_HEAD_REF}" >&2; exit 1 ;;
+          esac
+          echo "id=$task" >> "$GITHUB_OUTPUT"
+
+      - name: Enforce approved scope
+        run: >-
+          python3 scripts/check_scope.py
+          "tasks/${{ steps.task.outputs.id }}.md"
+          "origin/${GITHUB_BASE_REF}"
+
+      - name: Test
+        run: make test
