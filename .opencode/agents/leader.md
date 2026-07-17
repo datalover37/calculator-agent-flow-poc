@@ -1,7 +1,7 @@
 ---
 description: Plans the calculator request and creates two parallel task briefs without editing product code
 mode: primary
-model: opencode/gpt-5.5
+model: openai/gpt-5.5
 temperature: 0.1
 steps: 20
 permission:
